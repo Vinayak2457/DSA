@@ -1,12 +1,16 @@
 class Solution {
     public char findKthBit(int n, int k) {
         StringBuilder sb=new StringBuilder("0");
-        for(int i = 2; i <= n; i++) {
-            StringBuilder temp = reverse(invert(sb.toString()));
-           sb.append("1");
-             sb.append(temp);
-      }  
+        if(n==0) return '0';
+        check(sb,n);
         return sb.charAt(k-1);
+    }
+    public StringBuilder check(StringBuilder sb,int n){
+        if(n==1) return sb;
+        StringBuilder temp=reverse(invert(sb.toString()));
+        sb.append("1");
+        sb.append(temp);
+        return check(sb,n-1);
     }
     public StringBuilder reverse(StringBuilder sb){
           StringBuilder s=new StringBuilder();
