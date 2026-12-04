@@ -1,25 +1,30 @@
 class Solution {
     public List<List<Integer>> combinationSum3(int k, int n) {
-        List<List<Integer>> ans=new ArrayList<>();
-        int[] nums={1,2,3,4,5,6,7,8,9};
-        generate(ans,new ArrayList<>(),k,n,nums,0,0);
+        List<List<Integer>> ans = new ArrayList<>();
+        helper(ans, 1, k, n, new ArrayList<>());
         return ans;
     }
-    private void generate(List<List<Integer>> ans,List<Integer> curr,int k,int n,int[] nums,int sum,int index){
-        if(curr.size()==k ){
-            if(sum==n)
+
+    public void helper(List<List<Integer>> ans, int i, int k,
+                       int n, List<Integer> curr) {
+
+        if (n == 0 && curr.size() == k) {
             ans.add(new ArrayList<>(curr));
             return;
         }
-        for(int i=index;i<nums.length;i++){
-            if( sum+nums[i]<=n){
-              curr.add(nums[i]);
-              sum+=nums[i];
-            generate(ans,curr,k,n,nums,sum,i+1); 
-            curr.remove(curr.size()-1);
-            sum-=nums[i];
-            }   
+
+        if (i > 9 || n < 0 || curr.size() >= k) {
+            return;
         }
-        
+
+        // Pick
+        curr.add(i);
+        helper(ans, i + 1, k, n - i, curr);
+
+        // Backtrack
+        curr.remove(curr.size() - 1);
+
+        // Not pick
+        helper(ans, i + 1, k, n, curr);
     }
 }
