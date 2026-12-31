@@ -11,7 +11,8 @@ class Solution {
         int case1 = helper(nums, n-2, 0,dp1);
         int case2 = helper(nums, n-1, 1,dp2);
 
-        return Math.max(dp1[n-2],dp2[n-1]);
+        // return Math.max(dp1[n-2],dp2[n-1]);
+        return Math.max(case1, case2);
     }
 
     public int helper(int[] nums, int index, int start,int[] dp) {
