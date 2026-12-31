@@ -4,26 +4,26 @@ class Solution {
         int n = nums.length;
         int [] dp1=new int[n+1];
         int [] dp2=new int[n+1];
-        Arrays.fill(dp1,-1);
-        Arrays.fill(dp2,-1);
+        int neg=0;
         if(n == 1) return nums[0];
+        dp1[0]=nums[0];
+        dp2[1]=nums[1];
+        for(int i=1;i<n-1;i++){
+            int take=nums[i];
+            if(i>1) take+=dp1[i-2];
+            int notake=dp1[i-1];
+            dp1[i]=Math.max(take,notake);
+        }
+        for(int i=2;i<n;i++){
+            int take=nums[i];
+            if(i>1) take+=dp2[i-2];
+            int notake=dp2[i-1];
+            dp2[i]=Math.max(take,notake);
+        }
+        
 
-        int case1 = helper(nums, n-2, 0,dp1);
-        int case2 = helper(nums, n-1, 1,dp2);
-
-        // return Math.max(dp1[n-2],dp2[n-1]);
-        return Math.max(case1, case2);
+        return Math.max(dp1[n-2],dp2[n-1]);
     }
 
-    public int helper(int[] nums, int index, int start,int[] dp) {
-
-        if(index < start) return 0;
-        if(dp[index]!=-1) return dp[index];
-        int take = nums[index] +
-                   helper(nums, index-2, start,dp);
-          
-        int nottake = helper(nums, index-1, start,dp);
-
-        return dp[index]=Math.max(take, nottake);
-    }
+    
 }
